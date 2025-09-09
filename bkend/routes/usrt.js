@@ -1,0 +1,13 @@
+let express=require("express")
+const { upload, addstd, updmarks, getres, gethal, getstd,del } = require("../controllers/userct")
+const { reg, login, islogin } = require("../controllers/admct")
+let rt=new express.Router()
+rt.post("/reg",upload.single('photo'),addstd)
+rt.put("/upd",islogin,updmarks)
+rt.get("/res/:hno",getres)
+rt.get("/hal/:opt/:val",gethal)
+rt.get("/getstd",islogin,getstd)
+rt.delete("/del/:hno",islogin,del)
+rt.post("/adminreg",reg)
+rt.post("/login",login)
+module.exports=rt
